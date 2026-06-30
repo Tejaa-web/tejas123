@@ -1,0 +1,1010 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DAA :: exam.prep</title>
+<style>
+
+:root{
+  --bg:#0d1117;
+  --panel:#151b23;
+  --panel-raised:#1c2330;
+  --border:#262d38;
+  --text:#c9d1d9;
+  --text-dim:#7d8590;
+  --text-faint:#4b5363;
+  --accent:#7ee787;
+  --accent-dim:#3fb950;
+  --priority:#f78166;
+  --priority-bg:rgba(247,129,102,0.1);
+  --string:#a5d6ff;
+  --mono: 'JetBrains Mono', 'Fira Code', monospace;
+  --body: 'Inter', -apple-system, sans-serif;
+}
+
+*{box-sizing:border-box; margin:0; padding:0;}
+
+html{scroll-behavior:smooth;}
+
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:var(--body);
+  line-height:1.6;
+  display:flex;
+  min-height:100vh;
+}
+
+/* ===== Scrollbar ===== */
+::-webkit-scrollbar{width:8px; height:8px;}
+::-webkit-scrollbar-track{background:var(--bg);}
+::-webkit-scrollbar-thumb{background:var(--border); border-radius:4px;}
+::-webkit-scrollbar-thumb:hover{background:var(--text-faint);}
+
+/* ===== Sidebar ===== */
+.sidebar{
+  width:280px;
+  flex-shrink:0;
+  background:var(--panel);
+  border-right:1px solid var(--border);
+  height:100vh;
+  position:sticky;
+  top:0;
+  overflow-y:auto;
+  padding:0 0 24px 0;
+}
+
+.sidebar-header{
+  padding:20px 18px 16px;
+  border-bottom:1px solid var(--border);
+  position:sticky;
+  top:0;
+  background:var(--panel);
+  z-index:5;
+}
+
+.sidebar-header .tag{
+  font-family:var(--mono);
+  font-size:11px;
+  color:var(--accent);
+  letter-spacing:0.5px;
+}
+
+.sidebar-header h1{
+  font-family:var(--mono);
+  font-size:16px;
+  font-weight:600;
+  color:var(--text);
+  margin-top:4px;
+}
+
+.sidebar-header .sub{
+  font-family:var(--mono);
+  font-size:11px;
+  color:var(--text-dim);
+  margin-top:6px;
+}
+
+.nav-unit{
+  margin-top:14px;
+}
+
+.nav-unit-title{
+  font-family:var(--mono);
+  font-size:11px;
+  text-transform:uppercase;
+  letter-spacing:0.8px;
+  color:var(--text-faint);
+  padding:6px 18px;
+}
+
+.nav-item{
+  display:flex;
+  align-items:baseline;
+  gap:8px;
+  padding:7px 18px 7px 24px;
+  font-size:13px;
+  color:var(--text-dim);
+  cursor:pointer;
+  border-left:2px solid transparent;
+  text-decoration:none;
+  transition:background 0.12s, color 0.12s, border-color 0.12s;
+}
+
+.nav-item:hover{
+  background:var(--panel-raised);
+  color:var(--text);
+}
+
+.nav-item.active{
+  background:var(--panel-raised);
+  color:var(--accent);
+  border-left-color:var(--accent);
+}
+
+.nav-item .star{
+  color:var(--priority);
+  font-size:10px;
+  flex-shrink:0;
+  width:10px;
+}
+
+.nav-footer{
+  padding:16px 18px 0;
+  margin-top:10px;
+  border-top:1px solid var(--border);
+}
+
+.legend{
+  font-family:var(--mono);
+  font-size:11px;
+  color:var(--text-dim);
+  display:flex;
+  align-items:center;
+  gap:6px;
+  margin-top:12px;
+}
+.legend .star{color:var(--priority); font-size:10px;}
+
+/* ===== Main content ===== */
+.main{
+  flex:1;
+  min-width:0;
+  padding:0;
+}
+
+.topbar{
+  position:sticky;
+  top:0;
+  background:rgba(13,17,23,0.92);
+  backdrop-filter:blur(6px);
+  border-bottom:1px solid var(--border);
+  padding:14px 48px;
+  font-family:var(--mono);
+  font-size:12px;
+  color:var(--text-dim);
+  z-index:10;
+  display:flex;
+  justify-content:space-between;
+}
+
+.topbar .path span{color:var(--accent);}
+
+.content{
+  max-width:880px;
+  margin:0 auto;
+  padding:48px 48px 120px;
+}
+
+.hero{
+  margin-bottom:56px;
+}
+
+.hero .eyebrow{
+  font-family:var(--mono);
+  font-size:12px;
+  color:var(--accent);
+  letter-spacing:1px;
+}
+
+.hero h1{
+  font-family:var(--mono);
+  font-size:34px;
+  font-weight:700;
+  margin-top:10px;
+  letter-spacing:-0.5px;
+}
+
+.hero p{
+  color:var(--text-dim);
+  margin-top:14px;
+  max-width:600px;
+  font-size:15px;
+}
+
+.exam-meta{
+  display:flex;
+  gap:24px;
+  margin-top:24px;
+  flex-wrap:wrap;
+}
+
+.exam-meta .stat{
+  font-family:var(--mono);
+  font-size:12px;
+  color:var(--text-dim);
+  border-left:2px solid var(--border);
+  padding-left:10px;
+}
+
+.exam-meta .stat b{
+  color:var(--text);
+  display:block;
+  font-size:15px;
+}
+
+.unit-section{
+  margin-bottom:64px;
+}
+
+.unit-header{
+  display:flex;
+  align-items:baseline;
+  gap:14px;
+  padding-bottom:12px;
+  border-bottom:1px solid var(--border);
+  margin-bottom:28px;
+}
+
+.unit-header .num{
+  font-family:var(--mono);
+  font-size:13px;
+  color:var(--text-faint);
+}
+
+.unit-header h2{
+  font-family:var(--mono);
+  font-size:20px;
+  color:var(--text);
+}
+
+/* ===== Question card ===== */
+.qcard{
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:6px;
+  margin-bottom:24px;
+  overflow:hidden;
+  scroll-margin-top:70px;
+}
+
+.qcard.priority{
+  border-color:rgba(247,129,102,0.35);
+}
+
+.qhead{
+  padding:14px 20px;
+  border-bottom:1px solid var(--border);
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:14px;
+}
+
+.qhead .qtext{
+  font-family:var(--mono);
+  font-size:13.5px;
+  color:var(--text);
+  line-height:1.5;
+}
+
+.qhead .qtext .comment{
+  color:var(--text-faint);
+}
+
+.priority-badge{
+  flex-shrink:0;
+  font-family:var(--mono);
+  font-size:10.5px;
+  color:var(--priority);
+  background:var(--priority-bg);
+  border:1px solid rgba(247,129,102,0.3);
+  padding:3px 8px;
+  border-radius:4px;
+  white-space:nowrap;
+}
+
+.qbody{
+  padding:18px 20px 20px;
+  font-size:14.5px;
+  color:var(--text);
+}
+
+.qbody p{margin-bottom:10px;}
+.qbody p:last-child{margin-bottom:0;}
+
+.qbody ul, .qbody ol{
+  margin:8px 0 12px 20px;
+}
+.qbody li{margin-bottom:5px;}
+
+.qbody b{color:#e6edf3; font-weight:600;}
+
+.code-line{
+  font-family:var(--mono);
+  background:#0a0e14;
+  border:1px solid var(--border);
+  border-radius:4px;
+  padding:10px 14px;
+  margin:10px 0;
+  font-size:12.5px;
+  color:var(--string);
+  overflow-x:auto;
+  white-space:pre;
+}
+
+.complexity-row{
+  display:flex;
+  gap:16px;
+  flex-wrap:wrap;
+  margin-top:14px;
+  padding-top:14px;
+  border-top:1px dashed var(--border);
+}
+
+.complexity-row .tag{
+  font-family:var(--mono);
+  font-size:11.5px;
+  background:var(--panel-raised);
+  color:var(--accent);
+  padding:4px 10px;
+  border-radius:4px;
+  border:1px solid var(--border);
+}
+
+.complexity-row .tag .label{
+  color:var(--text-dim);
+}
+
+/* terminal output line */
+.term-out{
+  font-family:var(--mono);
+  font-size:11.5px;
+  color:var(--text-faint);
+  margin-top:12px;
+  padding-top:10px;
+}
+.term-out::before{
+  content:"// ";
+  color:var(--text-faint);
+}
+
+footer{
+  text-align:center;
+  font-family:var(--mono);
+  font-size:11px;
+  color:var(--text-faint);
+  padding:40px 0 10px;
+}
+
+/* ===== Mobile ===== */
+@media (max-width: 860px){
+  body{flex-direction:column;}
+  .sidebar{
+    width:100%;
+    height:auto;
+    position:relative;
+    max-height:260px;
+  }
+  .content{padding:32px 20px 100px;}
+  .topbar{padding:12px 20px;}
+  .hero h1{font-size:26px;}
+}
+
+a:focus-visible, .nav-item:focus-visible{
+  outline:2px solid var(--accent);
+  outline-offset:-2px;
+}
+
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto;}
+}
+
+</style>
+</head>
+<body>
+
+<nav class="sidebar" id="sidebar">
+  <div class="sidebar-header">
+    <div class="tag">~/daa/revision</div>
+    <h1>exam.prep</h1>
+    <div class="sub">4 units · 5-mark format</div>
+  </div>
+
+  <div class="nav-unit">
+    <div class="nav-unit-title">Unit 1 — Fundamentals</div>
+    <a class="nav-item" data-target="u1q1"><span class="star"></span>Algorithm &amp; characteristics</a>
+    <a class="nav-item" data-target="u1q2"><span class="star"></span>Control structures</a>
+    <a class="nav-item" data-target="u1q3"><span class="star"></span>Structured programming</a>
+    <a class="nav-item" data-target="u1q4"><span class="star"></span>Algorithm analysis (cases)</a>
+    <a class="nav-item" data-target="u1q5"><span class="star"></span>Time &amp; space complexity</a>
+    <a class="nav-item" data-target="u1q6"><span class="star">★</span>Asymptotic notations</a>
+    <a class="nav-item" data-target="u1q7"><span class="star">★</span>Order of growth</a>
+  </div>
+
+  <div class="nav-unit">
+    <div class="nav-unit-title">Unit 2 — Divide &amp; Conquer</div>
+    <a class="nav-item" data-target="u2q1"><span class="star"></span>D&amp;C general method</a>
+    <a class="nav-item" data-target="u2q2"><span class="star">★</span>Binary search</a>
+    <a class="nav-item" data-target="u2q3"><span class="star"></span>Max-Min using D&amp;C</a>
+    <a class="nav-item" data-target="u2q4"><span class="star">★</span>Merge sort</a>
+    <a class="nav-item" data-target="u2q5"><span class="star">★</span>Quick sort</a>
+    <a class="nav-item" data-target="u2q6"><span class="star">★</span>Recurrence relations</a>
+  </div>
+
+  <div class="nav-unit">
+    <div class="nav-unit-title">Unit 3 — Greedy Method</div>
+    <a class="nav-item" data-target="u3q1"><span class="star"></span>Greedy — general method</a>
+    <a class="nav-item" data-target="u3q2"><span class="star">★</span>Fractional knapsack</a>
+    <a class="nav-item" data-target="u3q3"><span class="star">★</span>Job sequencing w/ deadlines</a>
+    <a class="nav-item" data-target="u3q4"><span class="star">★</span>Kruskal's algorithm</a>
+    <a class="nav-item" data-target="u3q5"><span class="star">★</span>Prim's algorithm</a>
+    <a class="nav-item" data-target="u3q6"><span class="star">★</span>Dijkstra's algorithm</a>
+  </div>
+
+  <div class="nav-unit">
+    <div class="nav-unit-title">Unit 4 — DP &amp; Backtracking</div>
+    <a class="nav-item" data-target="u4q1"><span class="star"></span>Dynamic programming — concept</a>
+    <a class="nav-item" data-target="u4q2"><span class="star"></span>Multistage graphs</a>
+    <a class="nav-item" data-target="u4q3"><span class="star">★</span>All-pairs shortest path (Floyd-Warshall)</a>
+    <a class="nav-item" data-target="u4q4"><span class="star">★</span>0/1 Knapsack (DP)</a>
+    <a class="nav-item" data-target="u4q5"><span class="star"></span>Travelling salesman problem</a>
+    <a class="nav-item" data-target="u4q6"><span class="star"></span>Flow shop scheduling</a>
+    <a class="nav-item" data-target="u4q7"><span class="star">★</span>8-Queens (backtracking)</a>
+    <a class="nav-item" data-target="u4q8"><span class="star">★</span>Sum of subsets (backtracking)</a>
+    <a class="nav-item" data-target="u4q9"><span class="star">★</span>Graph colouring (backtracking)</a>
+  </div>
+
+  <div class="nav-footer">
+    <div class="legend"><span class="star">★</span> = high-priority / most repeated</div>
+  </div>
+</nav>
+
+<main class="main">
+  <div class="topbar">
+    <div class="path">daa <span>//</span> revision-sheet.html</div>
+    <div id="clock-tag">tomorrow's exam</div>
+  </div>
+
+  <div class="content">
+
+    <div class="hero">
+      <div class="eyebrow">// design &amp; analysis of algorithms</div>
+      <h1>Last-Night Revision Sheet</h1>
+      <p>2-credit exam · 4 questions · 5 marks each. Every answer below is written in 5-mark exam format — definition, working/steps, and complexity. Items marked <span style="color:var(--priority)">★</span> repeat most often across the question bank — start there if you're short on time.</p>
+      <div class="exam-meta">
+        <div class="stat">UNITS<b>4</b></div>
+        <div class="stat">QUESTIONS<b>29</b></div>
+        <div class="stat">PRIORITY<b>16 ★</b></div>
+        <div class="stat">FORMAT<b>5-mark</b></div>
+      </div>
+    </div>
+
+    <!-- ============ UNIT 1 ============ -->
+    <section class="unit-section">
+      <div class="unit-header">
+        <span class="num">01</span>
+        <h2>Algorithm Fundamentals &amp; Asymptotic Analysis</h2>
+      </div>
+
+      <article class="qcard" id="u1q1">
+        <div class="qhead">
+          <div class="qtext"><span class="comment">/* Q */</span> What is an algorithm? Explain its characteristics.</div>
+        </div>
+        <div class="qbody">
+          <p>An <b>algorithm</b> is a finite, step-by-step procedure for solving a problem, which transforms given input into a desired output through a well-defined sequence of instructions.</p>
+          <p><b>Characteristics of a good algorithm:</b></p>
+          <ul>
+            <li><b>Input</b> — accepts zero or more well-defined inputs.</li>
+            <li><b>Output</b> — produces at least one result.</li>
+            <li><b>Definiteness</b> — every step is clear and unambiguous.</li>
+            <li><b>Finiteness</b> — terminates after a limited number of steps.</li>
+            <li><b>Effectiveness</b> — each step is basic enough to be carried out in practice.</li>
+          </ul>
+          <div class="term-out">e.g. an algorithm to find the largest of three numbers has 2 inputs minimum, 1 output, and terminates after 2 comparisons.</div>
+        </div>
+      </article>
+
+      <article class="qcard" id="u1q2">
+        <div class="qhead">
+          <div class="qtext"><span class="comment">/* Q */</span> Explain control structures with examples.</div>
+        </div>
+        <div class="qbody">
+          <p><b>Control structures</b> decide the order in which statements execute. There are three types:</p>
+          <ul>
+            <li><b>Sequence</b> — statements run one after another, top to bottom.</li>
+            <li><b>Selection</b> — branching using <code>if</code>, <code>if-else</code>, <code>switch</code>, choosing a path based on a condition.</li>
+            <li><b>Iteration (looping)</b> — repeating a block while a condition holds, using <code>for</code>, <code>while</code>, <code>do-while</code>.</li>
+          </ul>
+          <p>Together these three are sufficient to express any algorithm — this is the basis of <b>structured programming</b>.</p>
+        </div>
+      </article>
+
+      <article class="qcard" id="u1q3">
+        <div class="qhead">
+          <div class="qtext"><span class="comment">/* Q */</span> Explain structured programming and its advantages.</div>
+        </div>
+        <div class="qbody">
+          <p><b>Structured programming</b> breaks a large problem into smaller modules/functions, each handling one task, using only sequence, selection, and iteration — avoiding uncontrolled jumps like <code>goto</code>.</p>
+          <p><b>Advantages:</b></p>
+          <ul>
+            <li>Improves readability and maintainability</li>
+            <li>Easier debugging and testing (modular)</li>
+            <li>Encourages top-down design</li>
+            <li>Increases software reliability</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="qcard" id="u1q4">
+        <div class="qhead">
+          <div class="qtext"><span class="comment">/* Q */</span> Differentiate best case, average case, and worst case analysis.</div>
+        </div>
+        <div class="qbody">
+          <ul>
+            <li><b>Best case</b> — minimum time taken, for the most favourable input.</li>
+            <li><b>Average case</b> — expected time over all possible inputs.</li>
+            <li><b>Worst case</b> — maximum time taken, for the least favourable input; most commonly used for analysis since it gives a performance guarantee.</li>
+          </ul>
+          <div class="term-out">example: linear search — best case O(1) (found first), worst case O(n) (not found / found last).</div>
+        </div>
+      </article>
+
+      <article class="qcard" id="u1q5">
+        <div class="qhead">
+          <div class="qtext"><span class="comment">/* Q */</span> Define time complexity and space complexity. Distinguish between them.</div>
+        </div>
+        <div class="qbody">
+          <p><b>Time complexity</b> measures the number of basic operations an algorithm performs as a function of input size <i>n</i>, used to estimate running time independent of hardware.</p>
+          <p><b>Space complexity</b> measures the total memory an algorithm needs — input storage plus auxiliary space used during execution.</p>
+          <p><b>Difference:</b> time complexity concerns execution speed; space complexity concerns memory usage. There is often a <b>trade-off</b> — saving time (e.g. via extra storage like hash tables) can cost space, and vice versa.</p>
+        </div>
+      </article>
+
+      <article class="qcard priority" id="u1q6">
+        <div class="qhead">
+          <div class="qtext"><span class="comment">/* Q */</span> Explain Big-O, Big-Omega, and Big-Theta notations.</div>
+          <span class="priority-badge">★ high priority</span>
+        </div>
+        <div class="qbody">
+          <p><b>Asymptotic notations</b> describe how an algorithm's running time grows as input size becomes large, allowing comparison independent of machine/implementation.</p>
+          <ul>
+            <li><b>Big-O O(g(n))</b> — upper bound; describes the <b>worst case</b>. f(n) does not grow faster than g(n).</li>
+            <li><b>Big-Omega Ω(g(n))</b> — lower bound; describes the <b>best case</b>. f(n) grows at least as fast as g(n).</li>
+            <li><b>Big-Theta Θ(g(n))</b> — tight bound; f(n) is bounded both above and below by g(n), i.e. O and Ω coincide.</li>
+          </ul>
+          <div class="code-line">f(n) = O(g(n))  if f(n) ≤ c·g(n) for n ≥ n₀, some constant c &gt; 0</div>
+          <div class="term-out">e.g. linear search: O(n) worst case, Ω(1) best case, no single Θ since best ≠ worst.</div>
+        </div>
+      </article>
+
+      <article class="qcard priority" id="u1q7">
+        <div class="qhead">
+          <div class="qtext"><span class="comment">/* Q */</span> What is order of growth? Arrange common complexities in increasing order.</div>
+          <span class="priority-badge">★ high priority</span>
+        </div>
+        <div class="qbody">
+          <p><b>Order of growth</b> describes how an algorithm's time/space requirement increases as input size <i>n</i> grows, letting us compare algorithms by scalability rather than exact runtime.</p>
+          <div class="code-line">O(1) &lt; O(log n) &lt; O(n) &lt; O(n log n) &lt; O(n²) &lt; O(n³) &lt; O(2ⁿ)</div>
+          <p>Lower order of growth ⇒ more efficient/scalable for large <i>n</i>. e.g. O(n log n) beats O(n²) as n increases, even if O(n²) is faster for tiny n.</p>
+        </div>
+      </article>
+    </section>
+
+    <!-- ============ UNIT 2 ============ -->
+    <section class="unit-section">
+      <div class="unit-header">
+        <span class="num">02</span>
+        <h2>Divide &amp; Conquer</h2>
+      </div>
+
+      <article class="qcard" id="u2q1">
+        <div class="qhead">
+          <div class="qtext"><span class="comment">/* Q */</span> Explain the divide and conquer strategy and its three steps.</div>
+        </div>
+        <div class="qbody">
+          <p><b>Divide and Conquer</b> solves a problem of size n by breaking it into smaller subproblems of the same type, solving them recursively, then combining results.</p>
+          <ul>
+            <li><b>Divide</b> — split the problem into smaller subproblems.</li>
+            <li><b>Conquer</b> — solve each subproblem recursively; solve directly if small enough.</li>
+            <li><b>Combine</b> — merge subproblem solutions into the final answer.</li>
+          </ul>
+          <div class="term-out">examples: binary search, merge sort, quick sort, max-min algorithm.</div>
+        </div>
+      </article>
+
+      <article class="qcard priority" id="u2q2">
+        <div class="qhead">
+          <div class="qtext"><span class="comment">/* Q */</span> Explain binary search with its time complexity.</div>
+          <span class="priority-badge">★ high priority</span>
+        </div>
+        <div class="qbody">
+          <p><b>Binary search</b> finds an element in a <b>sorted</b> array by repeatedly halving the search space.</p>
+          <ol>
+            <li>Compare target with the middle element.</li>
+            <li>If equal — found, return position.</li>
+            <li>If target &lt; mid — search the left half.</li>
+            <li>If target &gt; mid — search the right half.</li>
+            <li>Repeat until found or the interval is empty.</li>
+          </ol>
+          <p>Requires the array to be sorted beforehand.</p>
+          <div class="complexity-row">
+            <span class="tag"><span class="label">Best:</span> O(1)</span>
+            <span class="tag"><span class="label">Worst:</span> O(log n)</span>
+            <span class="tag"><span class="label">Space:</span> O(1)</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="qcard" id="u2q3">
+        <div class="qhead">
+          <div class="qtext"><span class="comment">/* Q */</span> Explain finding max-min using divide and conquer.</div>
+        </div>
+        <div class="qbody">
+          <p>Instead of scanning linearly, the array is <b>split into two halves</b>; max and min are found recursively in each half, then the two results are compared to get the overall max and min.</p>
+          <p>This reduces the number of comparisons from 2(n−1) (naive) to about <b>3n/2 − 2</b>, improving efficiency.</p>
+          <div class="complexity-row">
+            <span class="tag"><span class="label">Time:</span> O(n)</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="qcard priority" id="u2q4">
+        <div class="qhead">
+          <div class="qtext"><span class="comment">/* Q */</span> Explain the merge sort algorithm with its complexity.</div>
+          <span class="priority-badge">★ high priority</span>
+        </div>
+        <div class="qbody">
+          <p><b>Merge sort</b> repeatedly divides the array into halves until each subarray has one element (inherently sorted), then merges sorted subarrays back together in order.</p>
+          <ol>
+            <li>Divide the array into two halves.</li>
+            <li>Recursively sort each half.</li>
+            <li>Merge the two sorted halves into one sorted array.</li>
+          </ol>
+          <p>Stable sort; same complexity in all cases, but needs extra space for merging.</p>
+          <div class="complexity-row">
+            <span class="tag"><span class="label">Time (all cases):</span> O(n log n)</span>
+            <span class="tag"><span class="label">Space:</span> O(n)</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="qcard priority" id="u2q5">
+        <div class="qhead">
+          <div class="qtext"><span class="comment">/* Q */</span> Explain quick sort and its partitioning method.</div>
+          <span class="priority-badge">★ high priority</span>
+        </div>
+        <div class="qbody">
+          <p><b>Quick sort</b> picks a <b>pivot</b> element and partitions the array so elements smaller than the pivot go to its left, larger ones to its right, then recursively sorts each side.</p>
+          <p>In-place sort with low memory overhead; performance depends heavily on pivot choice.</p>
+          <div class="complexity-row">
+            <span class="tag"><span class="label">Best/Avg:</span> O(n log n)</span>
+            <span class="tag"><span class="label">Worst:</span> O(n²)</span>
+            <span class="tag"><span class="label">Space:</span> O(log n)</span>
+          </div>
+          <div class="term-out">worst case occurs when pivot is always the smallest/largest element (e.g. already sorted array with last-element pivot).</div>
+        </div>
+      </article>
+
+      <article class="qcard priority" id="u2q6">
+        <div class="qhead">
+          <div class="qtext"><span class="comment">/* Q */</span> What is a recurrence relation? Solve T(n) = 2T(n/2) + n.</div>
+          <span class="priority-badge">★ high priority</span>
+        </div>
+        <div class="qbody">
+          <p>A <b>recurrence relation</b> expresses the running time of a recursive algorithm in terms of the running time of its subproblems, of the general form T(n) = aT(n/b) + f(n).</p>
+          <p><b>Solving T(n) = 2T(n/2) + n</b> using the Master Theorem (a=2, b=2, f(n)=n):</p>
+          <div class="code-line">n^(log_b a) = n^(log_2 2) = n¹ = f(n)
+⇒ Case 2 of Master Theorem applies
+⇒ T(n) = Θ(n log n)</div>
+          <p>This is exactly the recurrence for <b>merge sort</b>.</p>
+          <p><b>Methods to solve recurrences:</b> Substitution method, Recursion tree method, Master theorem.</p>
+        </div>
+      </article>
+    </section>
+
+    <!-- ============ UNIT 3 ============ -->
+    <section class="unit-section">
+      <div class="unit-header">
+        <span class="num">03</span>
+        <h2>Greedy Method</h2>
+      </div>
+
+      <article class="qcard" id="u3q1">
+        <div class="qhead">
+          <div class="qtext"><span class="comment">/* Q */</span> Explain the greedy method — general approach.</div>
+        </div>
+        <div class="qbody">
+          <p>The <b>greedy method</b> builds a solution step by step, at each step making the <b>locally optimal choice</b>, without revisiting earlier decisions, hoping this leads to a globally optimal solution.</p>
+          <p>Works correctly only when the problem satisfies:</p>
+          <ul>
+            <li><b>Greedy choice property</b> — a locally optimal choice leads toward a global optimum.</li>
+            <li><b>Optimal substructure</b> — an optimal solution contains optimal solutions to subproblems.</li>
+          </ul>
+          <div class="term-out">examples: fractional knapsack, job sequencing, Kruskal's, Prim's, Dijkstra's.</div>
+        </div>
+      </article>
+
+      <article class="qcard priority" id="u3q2">
+        <div class="qhead">
+          <div class="qtext"><span class="comment">/* Q */</span> Explain the greedy solution to the fractional knapsack problem.</div>
+          <span class="priority-badge">★ high priority</span>
+        </div>
+        <div class="qbody">
+          <p><b>Goal:</b> maximize profit in a knapsack of fixed capacity, where items can be <b>broken into fractions</b>.</p>
+          <ol>
+            <li>Compute <b>profit/weight ratio</b> for every item.</li>
+            <li>Sort items in decreasing order of this ratio.</li>
+            <li>Pick items greedily (highest ratio first) until the knapsack is full, taking a <b>fraction</b> of the last item if needed.</li>
+          </ol>
+          <p>This greedy strategy gives the <b>optimal</b> solution for fractional knapsack (but not for 0/1 knapsack).</p>
+          <div class="complexity-row">
+            <span class="tag"><span class="label">Time:</span> O(n log n)</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="qcard priority" id="u3q3">
+        <div class="qhead">
+          <div class="qtext"><span class="comment">/* Q */</span> Explain job sequencing with deadlines.</div>
+          <span class="priority-badge">★ high priority</span>
+        </div>
+        <div class="qbody">
+          <p><b>Goal:</b> schedule jobs (each with a profit and a deadline, taking 1 unit time) to maximize total profit without missing any deadline.</p>
+          <ol>
+            <li>Sort jobs in <b>decreasing order of profit</b>.</li>
+            <li>For each job, place it in the <b>latest free slot</b> before its deadline.</li>
+            <li>If no slot is available, discard the job.</li>
+          </ol>
+          <p>Greedy (by profit) gives the optimal solution under these constraints.</p>
+        </div>
+      </article>
+
+      <article class="qcard priority" id="u3q4">
+        <div class="qhead">
+          <div class="qtext"><span class="comment">/* Q */</span> Explain Kruskal's algorithm for minimum spanning tree.</div>
+          <span class="priority-badge">★ high priority</span>
+        </div>
+        <div class="qbody">
+          <p><b>Kruskal's algorithm</b> builds an MST by edges, not vertices:</p>
+          <ol>
+            <li>Sort all edges in <b>increasing order of weight</b>.</li>
+            <li>Pick the smallest edge; add it to the MST <b>only if it doesn't form a cycle</b> (check using Union-Find/disjoint sets).</li>
+            <li>Repeat until the MST has (V−1) edges.</li>
+          </ol>
+          <div class="complexity-row">
+            <span class="tag"><span class="label">Time:</span> O(E log E)</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="qcard priority" id="u3q5">
+        <div class="qhead">
+          <div class="qtext"><span class="comment">/* Q */</span> Explain Prim's algorithm for minimum spanning tree.</div>
+          <span class="priority-badge">★ high priority</span>
+        </div>
+        <div class="qbody">
+          <p><b>Prim's algorithm</b> builds an MST by vertices, growing one tree:</p>
+          <ol>
+            <li>Start from any vertex; add it to the MST set.</li>
+            <li>Repeatedly pick the <b>cheapest edge</b> connecting the growing tree to a vertex not yet in it.</li>
+            <li>Add that vertex and edge to the tree.</li>
+            <li>Repeat until all vertices are included.</li>
+          </ol>
+          <div class="complexity-row">
+            <span class="tag"><span class="label">Time:</span> O(E log V) <span class="label">with min-heap</span></span>
+          </div>
+          <div class="term-out">Kruskal picks the smallest edge globally; Prim picks the smallest edge from the current tree's boundary.</div>
+        </div>
+      </article>
+
+      <article class="qcard priority" id="u3q6">
+        <div class="qhead">
+          <div class="qtext"><span class="comment">/* Q */</span> Explain Dijkstra's algorithm for single source shortest path.</div>
+          <span class="priority-badge">★ high priority</span>
+        </div>
+        <div class="qbody">
+          <p><b>Dijkstra's algorithm</b> finds the shortest distance from a source vertex to all other vertices in a graph with <b>non-negative</b> edge weights.</p>
+          <ol>
+            <li>Set distance of source = 0, all others = ∞.</li>
+            <li>Repeatedly pick the <b>unvisited vertex with minimum known distance</b>.</li>
+            <li><b>Relax</b> its neighbours — update their distance if a shorter path is found through it.</li>
+            <li>Mark the vertex visited; repeat until all vertices are processed.</li>
+          </ol>
+          <div class="complexity-row">
+            <span class="tag"><span class="label">Time:</span> O(V²) <span class="label">simple</span> / O(E log V) <span class="label">heap</span></span>
+          </div>
+          <div class="term-out">fails for graphs with negative edge weights — use Bellman-Ford instead in that case.</div>
+        </div>
+      </article>
+    </section>
+
+    <!-- ============ UNIT 4 ============ -->
+    <section class="unit-section">
+      <div class="unit-header">
+        <span class="num">04</span>
+        <h2>Dynamic Programming &amp; Backtracking</h2>
+      </div>
+
+      <article class="qcard" id="u4q1">
+        <div class="qhead">
+          <div class="qtext"><span class="comment">/* Q */</span> Explain dynamic programming — concept and approaches.</div>
+        </div>
+        <div class="qbody">
+          <p><b>Dynamic programming (DP)</b> solves complex problems by breaking them into smaller subproblems and solving each <b>only once</b>, storing results to avoid recomputation.</p>
+          <p>Applicable when a problem has:</p>
+          <ul>
+            <li><b>Optimal substructure</b> — optimal solution built from optimal subproblem solutions.</li>
+            <li><b>Overlapping subproblems</b> — same subproblems recur multiple times.</li>
+          </ul>
+          <p><b>Two approaches:</b></p>
+          <ul>
+            <li><b>Top-down (memoization)</b> — recursive, cache results as computed.</li>
+            <li><b>Bottom-up (tabulation)</b> — build a table iteratively from smallest subproblems up.</li>
+          </ul>
+          <div class="term-out">examples: 0/1 knapsack, Floyd-Warshall, Fibonacci, multistage graphs.</div>
+        </div>
+      </article>
+
+      <article class="qcard" id="u4q2">
+        <div class="qhead">
+          <div class="qtext"><span class="comment">/* Q */</span> Explain multistage graphs and how DP solves them.</div>
+        </div>
+        <div class="qbody">
+          <p>A <b>multistage graph</b> is a directed graph where vertices are divided into <b>stages</b>, and edges go only from one stage to the next.</p>
+          <p>DP solves the shortest path from source (stage 1) to destination (last stage) by computing the cost <b>backward from the last stage</b>: cost(v) = min over edges (v,w) of [weight(v,w) + cost(w)]. This breaks the problem into stage-wise decisions, avoiding recomputation.</p>
+        </div>
+      </article>
+
+      <article class="qcard priority" id="u4q3">
+        <div class="qhead">
+          <div class="qtext"><span class="comment">/* Q */</span> Explain the Floyd-Warshall algorithm for all-pairs shortest path.</div>
+          <span class="priority-badge">★ high priority</span>
+        </div>
+        <div class="qbody">
+          <p><b>Floyd-Warshall</b> finds the shortest distance between <b>every pair of vertices</b> using dynamic programming.</p>
+          <p>It progressively considers each vertex <i>k</i> as a possible <b>intermediate node</b> between every pair (i, j), updating:</p>
+          <div class="code-line">dist[i][j] = min( dist[i][j], dist[i][k] + dist[k][j] )</div>
+          <p>...for every k from 1 to n. After processing all vertices as intermediates, dist[][] holds the shortest path between every pair.</p>
+          <div class="complexity-row">
+            <span class="tag"><span class="label">Time:</span> O(n³)</span>
+            <span class="tag"><span class="label">Space:</span> O(n²)</span>
+          </div>
+          <div class="term-out">works with negative edge weights too, as long as there's no negative-weight cycle.</div>
+        </div>
+      </article>
+
+      <article class="qcard priority" id="u4q4">
+        <div class="qhead">
+          <div class="qtext"><span class="comment">/* Q */</span> Explain the 0/1 knapsack problem using dynamic programming.</div>
+          <span class="priority-badge">★ high priority</span>
+        </div>
+        <div class="qbody">
+          <p><b>0/1 Knapsack:</b> each item has a weight and profit; items <b>cannot be divided</b> — either fully taken or left out. Goal: maximize profit within capacity W.</p>
+          <p>DP builds a table <code>dp[i][w]</code> = max profit using the first i items with capacity w:</p>
+          <div class="code-line">dp[i][w] = max( dp[i-1][w],                         // skip item i
+                dp[i-1][w - wt[i]] + profit[i] )      // take item i (if wt[i] ≤ w)</div>
+          <p>The answer is read from <code>dp[n][W]</code>.</p>
+          <div class="complexity-row">
+            <span class="tag"><span class="label">Time:</span> O(n·W)</span>
+            <span class="tag"><span class="label">Space:</span> O(n·W)</span>
+          </div>
+          <div class="term-out">unlike fractional knapsack, greedy fails here — DP is required for the optimal answer.</div>
+        </div>
+      </article>
+
+      <article class="qcard" id="u4q5">
+        <div class="qhead">
+          <div class="qtext"><span class="comment">/* Q */</span> Explain the Travelling Salesman Problem (TSP) using DP.</div>
+        </div>
+        <div class="qbody">
+          <p><b>TSP:</b> a salesman must visit every city exactly once and return to the start, minimizing total travel cost.</p>
+          <p>DP solves it by considering <b>subsets of visited cities</b> and computing the minimum cost to reach each city having visited a given subset (state = (current city, set of visited cities)). Greedy approaches don't guarantee optimal solutions for TSP.</p>
+          <div class="complexity-row">
+            <span class="tag"><span class="label">Time:</span> O(n²·2ⁿ)</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="qcard" id="u4q6">
+        <div class="qhead">
+          <div class="qtext"><span class="comment">/* Q */</span> Explain flow shop scheduling.</div>
+        </div>
+        <div class="qbody">
+          <p><b>Flow shop scheduling</b> schedules a set of jobs across multiple machines in the <b>same fixed order</b> (e.g. cutting → drilling → finishing), aiming to minimize total completion time (makespan).</p>
+          <p>Dynamic programming and heuristic methods are used to find optimal or near-optimal job orderings, improving machine utilization and reducing idle time — common in manufacturing/production environments.</p>
+        </div>
+      </article>
+
+      <article class="qcard priority" id="u4q7">
+        <div class="qhead">
+          <div class="qtext"><span class="comment">/* Q */</span> Explain the 8-Queens problem using backtracking.</div>
+          <span class="priority-badge">★ high priority</span>
+        </div>
+        <div class="qbody">
+          <p><b>Goal:</b> place 8 queens on an 8×8 chessboard so that no two queens attack each other (same row, column, or diagonal).</p>
+          <p><b>Backtracking</b> places queens row by row:</p>
+          <ol>
+            <li>Place a queen in the current row, in the first safe column.</li>
+            <li>Move to the next row and repeat.</li>
+            <li>If no column is safe, <b>backtrack</b> to the previous row and try the next column there.</li>
+            <li>Continue until all 8 queens are placed (a solution) or all options are exhausted.</li>
+          </ol>
+          <p>This is a classic example of exploring a <b>state-space tree</b> with depth-first search, pruning unsafe branches early.</p>
+        </div>
+      </article>
+
+      <article class="qcard priority" id="u4q8">
+        <div class="qhead">
+          <div class="qtext"><span class="comment">/* Q */</span> Explain the sum of subsets problem using backtracking.</div>
+          <span class="priority-badge">★ high priority</span>
+        </div>
+        <div class="qbody">
+          <p><b>Goal:</b> find all subsets of a given set of numbers whose sum equals a target value <i>m</i>.</p>
+          <p><b>Backtracking approach:</b></p>
+          <ol>
+            <li>Build the subset incrementally, element by element, in a state-space tree.</li>
+            <li>At each step, either <b>include</b> or <b>exclude</b> the next element.</li>
+            <li>If the partial sum <b>exceeds</b> the target, backtrack immediately (prune that branch).</li>
+            <li>If the partial sum equals the target, record it as a valid subset.</li>
+          </ol>
+        </div>
+      </article>
+
+      <article class="qcard priority" id="u4q9">
+        <div class="qhead">
+          <div class="qtext"><span class="comment">/* Q */</span> Explain the graph colouring problem using backtracking.</div>
+          <span class="priority-badge">★ high priority</span>
+        </div>
+        <div class="qbody">
+          <p><b>Goal:</b> assign colours to the vertices of a graph using at most <i>m</i> colours such that <b>no two adjacent vertices share the same colour</b>.</p>
+          <ol>
+            <li>Try assigning the next available colour to the current vertex.</li>
+            <li>Check if it conflicts with any already-coloured adjacent vertex.</li>
+            <li>If safe, move to the next vertex; if not, try another colour.</li>
+            <li>If no colour works, <b>backtrack</b> to the previous vertex and try a different colour there.</li>
+          </ol>
+          <div class="term-out">used in applications like map colouring, scheduling, and register allocation in compilers.</div>
+        </div>
+      </article>
+
+    </section>
+
+    <footer>compiled for exam day · good luck</footer>
+
+  </div>
+</main>
+
+<script>
+(function(){
+  const navItems = document.querySelectorAll('.nav-item');
+  const cards = Array.from(document.querySelectorAll('.qcard'));
+
+  navItems.forEach(item => {
+    item.addEventListener('click', (e) => {
+      e.preventDefault();
+      const id = item.getAttribute('data-target');
+      const el = document.getElementById(id);
+      if(el){
+        el.scrollIntoView({behavior:'smooth', block:'start'});
+        history.replaceState(null, '', '#' + id);
+      }
+    });
+  });
+
+  function setActive(id){
+    navItems.forEach(n => n.classList.toggle('active', n.getAttribute('data-target') === id));
+  }
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting){
+        setActive(entry.target.id);
+      }
+    });
+  }, { rootMargin: '-15% 0px -70% 0px', threshold: 0 });
+
+  cards.forEach(c => observer.observe(c));
+
+  if(location.hash){
+    const target = document.getElementById(location.hash.substring(1));
+    if(target){
+      setTimeout(()=> target.scrollIntoView({block:'start'}), 50);
+    }
+  }
+})();
+</script>
+
+</body>
+</html>
